@@ -11,7 +11,7 @@ export function PageSection({ id, title, lead, children, band = false }: Props) 
   const content = (
     <>
       <SectionTitle id={`${id}-title`}>{title}</SectionTitle>
-      <p className={`mt-5 max-w-2xl text-xl ${band ? "text-ink" : "text-muted"}`}>{lead}</p>
+      <p data-reveal className={`mt-5 max-w-2xl text-xl ${band ? "text-ink" : "text-muted"}`}>{lead}</p>
       <div className="mt-12">{children}</div>
     </>
   );
@@ -19,13 +19,13 @@ export function PageSection({ id, title, lead, children, band = false }: Props) 
   if (band) {
     return (
       <section id={id} aria-labelledby={`${id}-title`} className="wave-band mt-section bg-accent py-section text-ink">
-        <div className="page-section page-width">{content}</div>
+        <div className="page-width">{content}</div>
       </section>
     );
   }
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="page-section page-width pt-section">
+    <section id={id} aria-labelledby={`${id}-title`} className="page-width pt-section">
       {content}
     </section>
   );

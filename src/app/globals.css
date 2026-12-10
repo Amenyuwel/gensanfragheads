@@ -55,9 +55,10 @@
 }
 
 /*
- * Parallax and entrance motion. Shared values: --motion-travel is how far a layer drifts over its
- * scroll range (smaller on phones), --motion-enter-* shape load-in animations. Only transform and
- * opacity move. Browsers without animation-timeline, or with reduced motion, keep the static layout.
+ * Motion. Scroll-linked animation lives in GSAP (src/components/scroll-effects.tsx); CSS here only
+ * holds the hero load-in, hover lifts and the resting styles GSAP animates. --motion-travel is how far
+ * the hero media sits above its panel, --motion-enter-* shape the load-in. Reduced motion keeps the
+ * static layout.
  */
 :root {
   --motion-travel: 4rem;
@@ -86,37 +87,7 @@
   }
 }
 
-@keyframes drift-down {
-  to {
-    transform: translateY(var(--motion-travel));
-  }
-}
-
-@keyframes drift-up {
-  to {
-    transform: translateY(calc(var(--motion-travel) * -0.4));
-  }
-}
-
-@keyframes drift-across {
-  from {
-    transform: translateY(calc(var(--motion-travel) * -1));
-  }
-  to {
-    transform: translateY(var(--motion-travel));
-  }
-}
-
-@keyframes drift-across-reverse {
-  from {
-    transform: translateY(calc(var(--motion-travel) * 0.6));
-  }
-  to {
-    transform: translateY(calc(var(--motion-travel) * -0.6));
-  }
-}
-
-/* Hero media sits taller than its panel by one travel distance so the drift never exposes an edge. */
+/* Hero media sits taller than its panel by one travel distance so the zoom and drift never expose an edge. */
 .hero-media {
   position: absolute;
   inset: calc(var(--motion-travel) * -1) 0 0;
@@ -129,6 +100,15 @@
   pointer-events: none;
   opacity: 0.2;
   background: radial-gradient(closest-side, var(--accent-bright), transparent);
+}
+
+/*
+ * Header progress bar and shadow. Both start in their at-the-top state (empty bar, no shadow) so
+ * nothing flashes before GSAP runs. Hidden with reduced motion.
+ */
+.scroll-progress,
+.header-shadow {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -145,67 +125,26 @@
     animation-name: enter-up-fade;
   }
 
-  @supports (animation-timeline: view()) {
-    .hero-media,
-    .hero-text,
-    .join-shape {
-      animation-timing-function: linear;
-    }
-    /* Separate rule on purpose: the build minifier merges these longhands into a shorthand and emits `animation: none`. */
-    .hero-media,
-    .hero-text,
-    .join-shape {
-      animation-fill-mode: both;
-    }
-    /* The hero starts at the top of the page, so its range is the first stretch of scrolling. */
-    .hero-media,
-    .hero-text {
-      animation-timeline: scroll(root);
-      animation-range: 0 40rem;
-    }
-    .hero-media {
-      animation-name: drift-down;
-    }
-    .hero-text {
-      animation-name: drift-up;
-    }
-    .join-shape {
-      animation-timeline: view();
-      animation-range: cover;
-      animation-name: drift-across;
-    }
-    .join-shape-reverse {
-      animation-name: drift-across-reverse;
-    }
+  .scroll-progress,
+  .header-shadow {
+    display: block;
+    position: absolute;
+    pointer-events: none;
   }
-}
-
-/*
- * Scroll reveals and hover lifts. Everything is plain by default; the motion below only exists with
- * motion allowed. Reveals use fill-mode backwards, so once the range ends nothing is held and hover
- * transforms work. Only transform and opacity move (hover shadows aside). Never put these on the map or the embed.
- */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--motion-enter-distance) * 1.5));
-  }
-}
-
-@keyframes grow-across {
-  from {
+  .scroll-progress {
+    inset: auto 0 -1px;
+    height: calc(var(--spacing) * 1.5);
+    background: var(--accent);
     transform: scaleX(0);
+    transform-origin: left;
   }
-  to {
-    transform: scaleX(1);
+  .header-shadow {
+    inset: 100% 0 auto;
+    height: calc(var(--spacing) * 6);
+    background: linear-gradient(rgb(35 26 46 / 0.28), transparent);
+    opacity: 0;
   }
-}
 
-.scroll-progress {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
   .motion-lift {
     transition-property: color, background-color, border-color, transform;
   }
@@ -221,14 +160,15 @@
     .motion-lift:hover {
       transform: translateY(-2px);
     }
+    /* `translate`, not `transform`: GSAP owns the card's transform for its scroll entrance. */
     .spot-card {
       transition:
-        transform 200ms var(--motion-ease),
+        translate 200ms var(--motion-ease),
         box-shadow 200ms var(--motion-ease);
     }
     .spot-card:hover,
     .spot-card:focus-within {
-      transform: translateY(-4px);
+      translate: 0 -4px;
       box-shadow: 0 10px 24px rgb(35 26 46 / 0.15);
     }
   }
@@ -237,57 +177,25 @@
   .motion-lift:active {
     transform: translateY(1px) scale(0.98);
   }
+}
 
-  @supports (animation-timeline: view()) {
-    .page-section > h2,
-    .page-section > p,
-    .spot-card,
-    .info-card {
-      animation-timing-function: linear;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-    /* Separate rule on purpose, see the hero fill-mode note above. */
-    .page-section > h2,
-    .page-section > p,
-    .spot-card,
-    .info-card {
-      animation-fill-mode: backwards;
-    }
-    .page-section > h2,
-    .page-section > p,
-    .spot-card,
-    .info-card {
-      animation-name: reveal-up;
-      animation-timing-function: var(--motion-ease);
-    }
-    /* Light stagger: later cards in a row start a little further into the scroll. */
-    .spot-card,
-    .info-card {
-      animation-range: entry calc(var(--reveal-step, 0) * 10%) entry calc(60% + var(--reveal-step, 0) * 10%);
-    }
-    .spot-card:nth-child(3n + 2),
-    .info-card:nth-child(3n + 2) {
-      --reveal-step: 1;
-    }
-    .spot-card:nth-child(3n),
-    .info-card:nth-child(3n) {
-      --reveal-step: 2;
-    }
+/*
+ * Back-to-top button bobs up and down while hovered, as in ai-refine. Animates `transform`, so it adds
+ * to the button's centering `translate` instead of replacing it.
+ */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
 
-    @media (width >= 48rem) {
-      .scroll-progress {
-        display: block;
-        position: absolute;
-        inset: auto 0 -1px;
-        height: calc(var(--spacing) * 0.75);
-        background: var(--accent);
-        transform-origin: left;
-        pointer-events: none;
-        animation: grow-across linear both;
-        animation-timeline: scroll(root);
-      }
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .bob-on-hover:hover {
+    animation: bob 1.5s ease-in-out infinite;
   }
 }
 
@@ -362,6 +270,8 @@ a {
   font-family: var(--font-jost), sans-serif;
   /* Own stacking context, so Leaflet's high z-indexes stay below the sticky header. */
   z-index: 0;
+  /* A size container so popups can stay inside the map on phones. */
+  container-type: inline-size;
 }
 
 /* Until a touch visitor taps "Tap to use the map", swipes over it scroll the page instead of panning the map. */
@@ -426,11 +336,6 @@ a {
 
 .leaflet-control-attribution a {
   color: var(--foreground);
-}
-
-/* The map is a size container so popups can stay inside it on phones. */
-.leaflet-container {
-  container-type: inline-size;
 }
 
 /* Inline width from Leaflet can't exceed this: map width minus 8px clearance each side (16px), the content's 20px side margins (40px) and Leaflet's wrapper border and rounding (4px). */

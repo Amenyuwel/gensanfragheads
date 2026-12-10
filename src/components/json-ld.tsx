@@ -1,5 +1,14 @@
-import { scentMap } from "@/lib/data";
+import { scentMap, type SpotKind } from "@/lib/data";
 import { site } from "@/lib/site";
+
+// Mall counter entries are the malls themselves; decant sellers and local makers are shops.
+const placeType: Record<SpotKind, string> = {
+  counter: "ShoppingCenter",
+  decant: "Store",
+  "local-maker": "Store",
+};
+
+const organizationId = `${site.url}/#organization`;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -7,8 +16,17 @@ const structuredData = {
     {
       "@type": "WebSite",
       name: site.name,
-      description: site.description,
+      description: site.seoDescription,
       url: site.url,
+      inLanguage: site.lang,
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: site.name,
+      url: site.url,
+      sameAs: [site.subredditUrl],
     },
     {
       "@type": "ItemList",
@@ -17,9 +35,15 @@ const structuredData = {
         "@type": "ListItem",
         position: index + 1,
         item: {
-          "@type": "Place",
+          "@type": placeType[spot.kind],
           name: spot.name,
-          address: spot.location,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: spot.location,
+            addressLocality: "General Santos City",
+            addressRegion: "South Cotabato",
+            addressCountry: "PH",
+          },
           ...(spot.coords && {
             geo: { "@type": "GeoCoordinates", latitude: spot.coords[0], longitude: spot.coords[1] },
           }),

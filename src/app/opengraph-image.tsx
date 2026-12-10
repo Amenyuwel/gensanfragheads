@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
@@ -7,16 +9,12 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 // Satori can't read CSS variables or next/font, so the brand ink (--ink in globals.css)
-// is repeated here and Jost is fetched as a TTF at build time.
+// is repeated here and Jost is read from TTF copies in src/app/fonts (SIL Open Font License),
+// so the build works offline.
 const brandInk = "#231a2e";
 
-async function loadJost(weight: number) {
-  const css = await (
-    await fetch(`https://fonts.googleapis.com/css2?family=Jost:wght@${weight}`)
-  ).text();
-  const fontUrl = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
-  if (!fontUrl) throw new Error(`Jost ${weight} TTF url not found`);
-  return (await fetch(fontUrl)).arrayBuffer();
+function loadJost(weight: number) {
+  return readFile(join(process.cwd(), `src/app/fonts/Jost-${weight}.ttf`));
 }
 
 export default async function Image() {
