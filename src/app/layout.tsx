@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Jost } from "next/font/google";
 import { AnnouncementBar } from "@/components/announcement-bar";
+import { ScrollEffects } from "@/components/scroll-effects";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
@@ -22,10 +23,11 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.homeTitle, template: `%s | ${site.name}` },
-  description: site.description,
+  description: site.seoDescription,
   openGraph: {
     siteName: site.name,
     type: "website",
+    locale: site.ogLocale,
   },
   twitter: {
     card: "summary_large_image",
@@ -38,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jost.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang={site.lang} className={`${jost.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <a
           href="#main"
@@ -52,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <ScrollEffects />
       </body>
     </html>
   );

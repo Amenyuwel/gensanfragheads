@@ -12,10 +12,16 @@ function siteUrl() {
 
 export const site = {
   name: "GenSanFragheads",
-  /** Home page title; other pages are suffixed with the name. */
-  homeTitle: "GenSanFragheads: Fragrance Shops and Decants in General Santos City",
-  description:
-    "Where to buy, test and decant fragrance in General Santos City.",
+  /** Home page title, kept under 60 characters so search results show it whole; other pages are suffixed with the name. */
+  homeTitle: "Perfume & Decants in General Santos City | GenSanFragheads",
+  /** Short tagline, shown in the hero and on the share image. */
+  description: "Where to buy, test and decant fragrance in General Santos City.",
+  /** Search result and share-preview description, 140 to 160 characters. */
+  seoDescription:
+    "Where to buy, test and decant perfume in General Santos City: mall counters, decant sellers and local makers, mapped by the r/GenSanFragheads community.",
+  /** BCP 47 language tag for <html lang>, and the Open Graph locale. */
+  lang: "en-PH",
+  ogLocale: "en_PH",
   subreddit: "r/GenSanFragheads",
   subredditUrl: "https://www.reddit.com/r/GenSanFragheads",
   /** Public origin, needed for absolute share-preview URLs. */
@@ -26,8 +32,9 @@ export const site = {
 
 /** The home page's sections. `id` is both the element id and the anchor the nav links to. */
 export const sections = {
-  scentMap: { id: "scent-map", label: "Scent Map" },
-  community: { id: "community", label: "From the community" },
+  scentMap: { id: "scent-map", label: "Scent Map", shortLabel: "Scent Map" },
+  // The short label keeps the phone header to two rows at 320px.
+  community: { id: "community", label: "From the community", shortLabel: "Community" },
 } as const;
 
 /** Absolute so the link also works from other pages and the 404 page. */

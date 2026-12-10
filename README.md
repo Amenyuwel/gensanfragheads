@@ -23,17 +23,17 @@ The site is one scrolling page. This tour follows it from top to bottom. Desktop
 
 ### Header and menu
 
-A saffron strip at the very top links to the subreddit to post your Scent of the Day. Below it, the header has the site name (back to the top of the page), **Scent Map** and **From the community** links that jump to those sections, and a **Join** button that opens the subreddit. **From the community** is only listed while there are community posts to show. On desktop the header stays pinned while you scroll, and each menu link is highlighted while its section is on screen.
+A saffron strip at the very top links to the subreddit to post your Scent of the Day. Below it, the header has the site name (back to the top of the page), **Scent Map** and **From the community** links that jump to those sections, and a **Join** button that opens the subreddit. **From the community** is only listed while there are community posts to show. The header stays pinned while you scroll, at every screen width, and each menu link is highlighted while its section is on screen.
 
 ![Desktop header: "Post your Scent of the Day" strip, site name, Scent Map and From the community links, and Join button](docs/screenshots/header-desktop.png)
 
-On a phone the strip reads "Post your SOTD", the menu wraps under the site name, and the header scrolls away with the page.
+On a phone the strip reads "Post your SOTD", **From the community** is shortened to **Community**, and the menu wraps under the site name.
 
-<img src="docs/screenshots/header-mobile.png" width="375" alt="Phone header: SOTD strip, site name, and the Scent Map, From the community and Join links on a second line">
+<img src="docs/screenshots/header-mobile.png" width="375" alt="Phone header: SOTD strip, site name, and the Scent Map, Community and Join links on a second line">
 
 ### Hero
 
-The opening panel says "Find, sniff and share in GenSan" over a looping video of a perfumer at work. **Explore the Scent Map** scrolls to the map and **Join the subreddit** opens Reddit. The round button in the top right corner pauses or plays the video. Visitors who ask for reduced motion see a still image instead.
+The opening panel says "Find, sniff and share perfume in GenSan" over a looping video of a perfumer at work. **Explore the Scent Map** scrolls to the map and **Join the subreddit** opens Reddit. The round button in the top right corner pauses or plays the video. Visitors who ask for reduced motion see a still image instead.
 
 ![Hero panel with the page title, the Explore the Scent Map and Join the subreddit buttons, and the video play button](docs/screenshots/hero-desktop.png)
 

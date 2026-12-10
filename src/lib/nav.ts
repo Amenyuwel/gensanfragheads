@@ -11,6 +11,8 @@ export const homeSectionIds = homeSections.map((section) => section.id);
 /** Nav order: home sections in scroll order. Each item scroll-spies on the home page via its `sectionId`. */
 export const nav = homeSections.map((section) => ({
   label: section.label,
+  /** Header label on phones. */
+  shortLabel: section.shortLabel,
   href: sectionHref(section.id),
   sectionId: section.id,
 }));

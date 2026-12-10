@@ -56,7 +56,8 @@ export function SiteHeader() {
                       current ? "bg-foreground text-background" : "text-muted hover:bg-subtle hover:text-foreground"
                     }`}
                   >
-                    {item.label}
+                    <span className="sm:hidden">{item.shortLabel}</span>
+                    <span className="hidden sm:inline">{item.label}</span>
                   </a>
                 </li>
               );
@@ -69,6 +70,7 @@ export function SiteHeader() {
           </ul>
         </nav>
       </div>
+      <span aria-hidden="true" className="header-shadow" />
       <span aria-hidden="true" className="scroll-progress" />
     </header>
   );

@@ -5,7 +5,7 @@ import { preload } from "react-dom";
 import { Button } from "@/components/button";
 import { sectionHref, sections, site } from "@/lib/site";
 
-const POSTER = "/videos/hero-poster.jpg";
+const POSTER = "/videos/hero-poster.webp";
 const DESKTOP_VIDEO = "/videos/HeroSectionVideo.mp4";
 const MOBILE_VIDEO = "/videos/HeroSectionVideo-mobile.mp4";
 
@@ -45,7 +45,7 @@ export function Hero() {
 
   return (
     <section className="page-width pt-3 sm:pt-6" aria-labelledby="hero-title">
-      <div className="relative overflow-hidden rounded-panel bg-ink">
+      <div className="hero-panel relative overflow-hidden rounded-panel bg-ink">
         <div className="hero-media">
           <video
             ref={video}
@@ -64,7 +64,7 @@ export function Hero() {
         </div>
         <div className="hero-text relative flex min-h-104 flex-col justify-end px-6 pt-16 pb-6 text-white sm:min-h-120 sm:p-12 sm:pt-24">
           <h1 id="hero-title" className="hero-enter max-w-3xl text-display">
-            Find, sniff and share in GenSan
+            Find, sniff and share perfume in GenSan
           </h1>
           <p className="hero-enter-fade mt-5 max-w-xl text-lg [--enter-step:1] sm:text-xl">
             {site.description}

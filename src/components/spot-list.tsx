@@ -54,7 +54,7 @@ export function SpotList({ selectedName, onShowOnMap }: Props) {
     <div className="space-y-12">
       {filled.map(({ kind, label, blurb, spots }) => (
         <div key={kind}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3">
+          <div data-reveal className="flex flex-wrap items-baseline justify-between gap-2 pb-3">
             <h3 className="text-2xl">{label}</h3>
             <p className="text-lg text-muted">{blurb}</p>
           </div>

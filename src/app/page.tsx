@@ -12,15 +12,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: site.homeTitle,
-    description: site.description,
+    description: site.seoDescription,
     url: "/",
     siteName: site.name,
     type: "website",
+    locale: site.ogLocale,
   },
   twitter: {
     card: "summary_large_image",
     title: site.homeTitle,
-    description: site.description,
+    description: site.seoDescription,
   },
 };
 
